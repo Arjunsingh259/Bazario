@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login Page</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <style>
+    body {
+      background: linear-gradient(to right, #f8f9fa, #e0eafc);
+    }
+    .brand-title {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-weight: bold;
+      font-size: 2rem;
+      color: #007bff;
+    }
+    .logo {
+      height: 50px;
+      margin-bottom: 30px;
+    }
+    .link-text {
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container d-flex align-items-center justify-content-center min-vh-100">
+    <div class="col-12 col-sm-8 col-md-6 col-lg-4">
+      <div class="text-center mb-3">
+        <img src="img/logo2.jpeg" alt="Bazario Logo" class="logo" />
+        <div class="brand-title">Welcome to Bazario</div>
+      </div>
+      <div class="card shadow-lg p-4">
+        <h4 class="text-center mb-4">Login</h4>
+        <form id="loginForm">
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" id="username" class="form-control" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" id="password" class="form-control" required />
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+        <div id="errorMessage" class="mt-3 text-danger text-center"></div>
+        <div class="mt-3 text-center">
+          <a href="forgot_password.html" class="d-block link-text">Forgot Password?</a>
+          <a href="signup.html" class="d-block link-text">Create New Account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="navbar navbar-light bg-light px-3 d-none" id="userNavbar">
+    <span class="navbar-text">
+      Logged in as <strong id="displayUsername"></strong>
+    </span>
+    <button class="btn btn-outline-danger btn-sm ms-auto" onclick="logout()">Logout</button>
+  </nav>
+  
+  <script>
+    const loginForm = document.getElementById("loginForm");
+    const errorMessage = document.getElementById("errorMessage");
+    const userNavbar = document.getElementById("userNavbar");
+    const displayUsername = document.getElementById("displayUsername");
+  
+    // Check if user is already logged in
+    if (localStorage.getItem("username")) {
+      showUserNavbar(localStorage.getItem("username"));
+    }
+  
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault(); // Prevent form submission
+  
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+  
+      if (username === "admin" && password === "password123") {
+        localStorage.setItem("username", username);
+        errorMessage.style.color = "green";
+        errorMessage.textContent = "Login successful! ";
+        showUserNavbar(username);
+  
+        setTimeout(() => {
+          window.location.href = "index.html";
+        }, 2000);
+      } else {
+        errorMessage.style.color = "red";
+        errorMessage.textContent = "Invalid username or password.";
+      }
+    });
+  
+    function showUserNavbar(username) {
+      displayUsername.textContent = username;
+      userNavbar.classList.remove("d-none");
+    }
+  
+    function logout() {
+      localStorage.removeItem("username");
+      window.location.reload();
+    }
+  </script>
+  
+  
+  
+</body>
+</html>
